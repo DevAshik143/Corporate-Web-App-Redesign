@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompanyLogo - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #06b6d4;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --sidebar-bg: #1e293b;
+            --sidebar-hover: #334155;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, var(--sidebar-bg) 0%, #0f172a 100%);
+            min-height: 100vh;
+            width: 280px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-header .logo-icon {
+            color: var(--primary-color);
+            font-size: 1.75rem;
+            background: rgba(37, 99, 235, 0.15);
+            padding: 0.75rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .sidebar-header h5 {
+            color: white;
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-menu {
+            padding: 1.5rem 0;
+        }
+
+        .menu-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .menu-section-title {
+            color: #94a3b8;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1.5rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 3px solid transparent;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.05));
+            color: white;
+            border-left-color: var(--primary-color);
+            transform: translateX(2px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.15), rgba(37, 99, 235, 0.08));
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        .menu-item i {
+            width: 20px;
+            margin-right: 0.875rem;
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        .top-navbar {
+            background: white;
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-section h4 {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.75rem;
+        }
+
+        .welcome-section p {
+            color: var(--text-secondary);
+            margin: 0.25rem 0 0 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .search-box {
+            position: relative;
+            width: 320px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--light-bg);
+            transition: all 0.25s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .user-profile:hover {
+            background: var(--light-bg);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .user-info h6 {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .user-info span {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-export {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dashboard-content {
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.25s ease;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+        }
+
+        .metric-card.success::before {
+            background: linear-gradient(90deg, var(--success-color), #34d399);
+        }
+
+        .metric-card.warning::before {
+            background: linear-gradient(90deg, var(--warning-color), #fbbf24);
+        }
+
+        .metric-card.danger::before {
+            background: linear-gradient(90deg, var(--danger-color), #f87171);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-info h3 {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+        }
+
+        .metric-unit {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .metric-change {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .metric-change.positive {
+            color: var(--success-color);
+        }
+
+        .metric-change.negative {
+            color: var(--danger-color);
+        }
+
+        .metric-icon {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .metric-card.success .metric-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .metric-card.warning .metric-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+
+        .metric-card.danger .metric-icon {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+
+        .progress-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .progress-circle {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+
+        .progress-circle svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .progress-circle circle {
+            fill: none;
+            stroke-width: 4;
+        }
+
+        .progress-bg {
+            stroke: #e5e7eb;
+        }
+
+        .progress-bar {
+            stroke-linecap: round;
+            transition: stroke-dasharray 1s ease-in-out;
+        }
+
+        .metric-card .progress-bar {
+            stroke: var(--primary-color);
+        }
+
+        .metric-card.success .progress-bar {
+            stroke: var(--success-color);
+        }
+
+        .metric-card.warning .progress-bar {
+            stroke: var(--warning-color);
+        }
+
+        .metric-card.danger .progress-bar {
+            stroke: var(--danger-color);
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .chart-preview {
+            height: 50px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(37, 99, 235, 0.02));
+            border-radius: 8px;
+            display: flex;
+            align-items: end;
+            padding: 0.5rem;
+            gap: 2px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary-color), rgba(37, 99, 235, 0.6));
+            border-radius: 2px;
+            animation: chartGrow 1.5s ease-out;
+        }
+
+        .metric-card.success .chart-bar {
+            background: linear-gradient(to top, var(--success-color), rgba(16, 185, 129, 0.6));
+        }
+
+        .metric-card.warning .chart-bar {
+            background: linear-gradient(to top, var(--warning-color), rgba(245, 158, 11, 0.6));
+        }
+
+        .metric-card.danger .chart-bar {
+            background: linear-gradient(to top, var(--danger-color), rgba(239, 68, 68, 0.6));
+        }
+
+        @keyframes chartGrow {
+            from { height: 0; }
+            to { height: var(--bar-height, 20px); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .search-box {
+                width: 200px;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-content {
+                padding: 1rem;
+            }
+            
+            .top-navbar {
+                padding: 1rem;
+            }
+            
+            .navbar-content {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            
+            .navbar-right {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-profile {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-cube logo-icon"></i>
+            <h5>CompanyLogo</h5>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-section">
+                <div class="menu-section-title">Main Menu</div>
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-th-large"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chart-line"></i>
+                    Analytics
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-folder"></i>
+                    Projects
+                </a>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-section-title">Management</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    Team
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-user-friends"></i>
+                    Clients
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-address-book"></i>
+                    Contacts
+                </a>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-section-title">System</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-life-ring"></i>
+                    Support
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <nav class="top-navbar">
+            <div class="navbar-content">
+                <div class="welcome-section">
+                    <h4>Welcome Back, Natalia!</h4>
+                    <p>Monday, September 5, 2023</p>
+                </div>
+                
+                <div class="navbar-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            N
+                        </div>
+                        <div class="user-info">
+                            <h6>Natalia</h6>
+                            <span>Administrator</span>
+                        </div>
+                        <i class="fas fa-chevron-down" style="color: var(--text-secondary); font-size: 0.8rem;"></i>
+                    </div>
+                    
+                    <button class="btn-export">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Dashboard Overview</h1>
+                <button class="filter-btn">
+                    <i class="fas fa-filter"></i>
+                    Filter
+                </button>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <!-- Metus Et Urna -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-info">
+                            <h3>Metus Et Urna</h3>
+                            <div class="metric-value">
+                                269 <span class="metric-unit">units</span>
+                            </div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                3% from last month
+                            </div>
+                        </div>
+                        <div class="metric-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="chart-preview">
+                            <div class="chart-bar" style="--bar-height: 15px;"></div>
+                            <div class="chart-bar" style="--bar-height: 25px;"></div>
+                            <div class="chart-bar" style="--bar-height: 20px;"></div>
+                            <div class="chart-bar" style="--bar-height: 30px;"></div>
+                            <div class="chart-bar" style="--bar-height: 35px;"></div>
+                            <div class="chart-bar" style="--bar-height: 28px;"></div>
+                            <div class="chart-bar" style="--bar-height: 40px;"></div>
+                        </div>
+                        <div class="progress-circle">
+                            <svg>
+                                <circle class="progress-bg" cx="30" cy="30" r="26"></circle>
+                                <circle class="progress-bar" cx="30" cy="30" r="26" 
+                                        stroke-dasharray="163" stroke-dashoffset="40"></circle>
+                            </svg>
+                            <div class="progress-text">75%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Varius Id Est -->
+                <div class="metric-card success">
+                    <div class="metric-header">
+                        <div class="metric-info">
+                            <h3>Varius Id Est</h3>
+                            <div class="metric-value">
+                                186 <span class="metric-unit">k USD</span>
+                            </div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                12% from last month
+                            </div>
+                        </div>
+                        <div class="metric-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="chart-preview">
+                            <div class="chart-bar" style="--bar-height: 20px;"></div>
+                            <div class="chart-bar" style="--bar-height: 30px;"></div>
+                            <div class="chart-bar" style="--bar-height: 25px;"></div>
+                            <div class="chart-bar" style="--bar-height: 35px;"></div>
+                            <div class="chart-bar" style="--bar-height: 40px;"></div>
+                            <div class="chart-bar" style="--bar-height: 38px;"></div>
+                            <div class="chart-bar" style="--bar-height: 45px;"></div>
+                        </div>
+                        <div class="progress-circle">
+                            <svg>
+                                <circle class="progress-bg" cx="30" cy="30" r="26"></circle>
+                                <circle class="progress-bar" cx="30" cy="30" r="26" 
+                                        stroke-dasharray="163" stroke-dashoffset="25"></circle>
+                            </svg>
+                            <div class="progress-text">85%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blandit Molestude -->
+                <div class="metric-card danger">
+                    <div class="metric-header">
+                        <div class="metric-info">
+                            <h3>Blandit Molestude</h3>
+                            <div class="metric-value">
+                                85 <span class="metric-unit">hours</span>
+                            </div>
+                            <div class="metric-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                2% from last month
+                            </div>
+                        </div>
+                        <div class="metric-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="chart-preview">
+                            <div class="chart-bar" style="--bar-height: 35px;"></div>
+                            <div class="chart-bar" style="--bar-height: 30px;"></div>
+                            <div class="chart-bar" style="--bar-height: 25px;"></div>
+                            <div class="chart-bar" style="--bar-height: 20px;"></div>
+                            <div class="chart-bar" style="--bar-height: 22px;"></div>
+                            <div class="chart-bar" style="--bar-height: 18px;"></div>
+                            <div class="chart-bar" style="--bar-height: 15px;"></div>
+                        </div>
+                        <div class="progress-circle">
+                            <svg>
+                                <circle class="progress-bg" cx="30" cy="30" r="26"></circle>
+                                <circle class="progress-bar" cx="30" cy="30" r="26" 
+                                        stroke-dasharray="163" stroke-dashoffset="65"></circle>
+                            </svg>
+                            <div class="progress-text">60%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donec Laoreet -->
+                <div class="metric-card warning">
+                    <div class="metric-header">
+                        <div class="metric-info">
+                            <h3>Donec Laoreet</h3>
+                            <div class="metric-value">
+                                42 <span class="metric-unit">orders</span>
+                            </div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                5% from last month
+                            </div>
+                        </div>
+                        <div class="metric-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="chart-preview">
+                            <div class="chart-bar" style="--bar-height: 18px;"></div>
+                            <div class="chart-bar" style="--bar-height: 22px;"></div>
+                            <div class="chart-bar" style="--bar-height: 28px;"></div>
+                            <div class="chart-bar" style="--bar-height: 32px;"></div>
+                            <div class="chart-bar" style="--bar-height: 28px;"></div>
+                            <div class="chart-bar" style="--bar-height: 35px;"></div>
+                            <div class="chart-bar" style="--bar-height: 38px;"></div>
+                        </div>
+                        <div class="progress-circle">
+                            <svg>
+                                <circle class="progress-bg" cx="30" cy="30" r="26"></circle>
+                                <circle class="progress-bar" cx="30" cy="30" r="26" 
+                                        stroke-dasharray="163" stroke-dashoffset="50"></circle>
+                            </svg>
+                            <div class="progress-text">70%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © 2023 Company Name. All rights reserved.
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Smooth animations and interactions
+        document.documentElement.style.scrollBehavior = 'smooth';
+        
+        // Animate progress circles on load
+        const progressCircles = document.querySelectorAll('.progress-circle circle:last-child');
+        progressCircles.forEach((circle) => {
+            const radius = circle.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+
+            circle.style.strokeDasharray = circumference;
+            
+            // Progress value বের করা (dashoffset থেকে হিসাব করা হচ্ছে)
+            const strokeDashoffset = circle.getAttribute('stroke-dashoffset');
+            const progress = ((circumference - strokeDashoffset) / circumference) * 100;
+
+            // প্রথমে সব বন্ধ থাকবে
+            circle.style.strokeDashoffset = circumference;
+
+            // Animation করে set করা হবে
+            setTimeout(() => {
+                circle.style.transition = "stroke-dashoffset 1.5s ease-in-out";
+                circle.style.strokeDashoffset = circumference - (progress / 100) * circumference;
+            }, 300);
+        });
+    });
+</script>
+</body>
+</html>
